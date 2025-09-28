@@ -1,0 +1,31 @@
+{
+  "name": "sgame-code",
+  "version": "1.0.0",
+  "description": "Sudoku game with Node backend and vanilla JS frontend",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "NODE_ENV=production node src/server.js",
+    "dev": "node src/server.js",
+    "test": "npm run test:unit && npm run test:e2e && npm run test:playwright",
+    "test:unit": "NODE_ENV=test node --test tests/unit/**/*.test.js",
+    "test:e2e": "NODE_ENV=test node --test tests/e2e/**/*.test.js",
+    "docker:build": "docker build -t sudoku-app .",
+    "docker:run": "docker run -p 3000:3000 sudoku-app",
+    "test:playwright": "playwright test"
+  },
+  "keywords": [
+    "sudoku",
+    "node",
+    "frontend",
+    "vanilla"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.1"
+  }
+}
